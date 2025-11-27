@@ -1,0 +1,28 @@
+name: "Cloud Code Assessment - Licensed Scan"
+description: "Run code assessment with Well-Architected pillars, gated by license."
+author: "Serverless Guru"
+
+inputs:
+  license-json:
+    description: "License JSON string"
+    required: true
+  license-api-url:
+    description: "License verify API URL"
+    required: false
+    default: "https://pxh5w4zqf9.execute-api.eu-central-1.amazonaws.com/Prod/license/verify"
+  pillar:
+    description: "Well-Architected pillar to analyze"
+    required: false
+    default: "security"
+  github-token:
+    description: "GitHub token with issues:write (defaults to GITHUB_TOKEN)"
+    required: false
+
+runs:
+  using: docker
+  image: docker://ghcr.io/serverless-guru/cloud-code-assessment:latest
+  env:
+    LICENSE_API_URL: ${{ inputs.license-api-url }}
+  args:
+    - --pillar
+    - ${{ inputs.pillar }}
