@@ -17,6 +17,18 @@ inputs:
   github-token:
     description: "GitHub token with issues:write (defaults to GITHUB_TOKEN)"
     required: false
+  enable-ai-enrichment:
+    description: "Enable AI-based enrichment of findings (uses OPENAI_API_KEY or other provider-specific creds)"
+    required: false
+    default: "false"
+  ai-provider:
+    description: "AI provider to use (currently only 'openai' is implemented in the action)"
+    required: false
+    default: "openai"
+  ai-model:
+    description: "Model name for the chosen AI provider (e.g. gpt-4o-mini or gpt-5.1)"
+    required: false
+    default: "gpt-4o-mini"
 
 runs:
   using: docker
