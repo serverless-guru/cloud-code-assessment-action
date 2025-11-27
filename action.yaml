@@ -28,7 +28,7 @@ inputs:
   ai-model:
     description: "Model name for the chosen AI provider (e.g. gpt-4o-mini or gpt-5.1)"
     required: false
-    default: "gpt-4o-mini"
+    default: "gpt-5.1"
 
 runs:
   using: docker
